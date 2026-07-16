@@ -16,6 +16,7 @@ struct Entity {
     int team = 0;             // team id (for team-colored boxes)
     bool visible = true;      // whether the target is currently visible
     const char* name = "";    // display name (static string ok for sim)
+    float distance = 0.0f;    // distance from local player (sim units / meters)
 
     float HealthFraction() const {
         if (maxHealth <= 0.0f) return 0.0f;

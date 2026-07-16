@@ -11,7 +11,15 @@ struct EspConfig {
     float lineWidth = 2.0f;      // box border thickness in px
     bool showName = true;        // draw player name above box
     bool showHealth = true;      // draw health bar below box
-    bool showDistance = false;   // (reserved) draw distance text
+    bool showDistance = true;    // draw distance text under name
+    bool boxEnemiesOnly = true;  // only box opponents (team != local team)
+    int localTeam = 0;           // the team considered "us" (not boxed)
+
+    // Distance-based box scaling (like a real ESP projecting by range).
+    float boxScaleMin = 0.45f;   // scale at/above maxDistance
+    float boxScaleMax = 1.6f;    // scale at/near 0 distance
+    float boxMaxDistance = 400.0f;// distance (sim units) mapped to min scale
+
     float nameOffsetY = 4.0f;    // gap between box top and name
     float healthBarHeight = 4.0f;
 

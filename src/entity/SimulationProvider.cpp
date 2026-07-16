@@ -22,12 +22,16 @@ constexpr int kNameCount = sizeof(kSampleNames) / sizeof(kSampleNames[0]);
 void SimulationProvider::OnViewport(int width, int height) {
     viewportW_ = width > 0 ? width : 1920;
     viewportH_ = height > 0 ? height : 1080;
+    // Simulated "you" sits near screen center.
+    localPos_ = Vec2(static_cast<float>(viewportW_) * 0.5f,
+                     static_cast<float>(viewportH_) * 0.5f);
 }
 
 void SimulationProvider::Update(float dt) {
     const auto& cfg = Config::Get().sim;
+    const int localTeam = Config::Get().esp.localTeam;
 
-    // Spawn up to the configured count.
+    // Spawn up to the configured count. Most are enemies so the ESP boxes them.
     while (static_cast<int>(entities_.size()) < cfg.entityCount) {
         SimEntity e;
         e.id = nextId_++;
@@ -37,7 +41,10 @@ void SimulationProvider::Update(float dt) {
         float spd = RandRange(cfg.minSpeed, cfg.maxSpeed);
         e.vel = Vec2(std::cos(ang) * spd, std::sin(ang) * spd);
         e.health = RandRange(40.0f, 100.0f);
-        e.team = static_cast<int>(entities_.size()) % cfg.teamCount;
+        // ~1 in teamCount is on our team; the rest are opponents.
+        e.team = (static_cast<int>(entities_.size()) % cfg.teamCount == 0)
+                     ? localTeam
+                     : (localTeam == 0 ? 1 : 0);
         e.name = kSampleNames[static_cast<int>(nextId_) % kNameCount];
         entities_.push_back(e);
     }
@@ -64,6 +71,7 @@ void SimulationProvider::GetEntities(std::vector<Entity>& out) {
         ent.team = e.team;
         ent.visible = true;
         ent.name = e.name;
+        ent.distance = Distance(e.pos, localPos_);
         out.push_back(ent);
     }
 }

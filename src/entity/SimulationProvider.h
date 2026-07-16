@@ -25,6 +25,7 @@ private:
     int viewportW_ = 1920;
     int viewportH_ = 1080;
     uint64_t nextId_ = 1;
+    Vec2 localPos_ = {};   // simulated "you"
     std::vector<SimEntity> entities_;
 };
 

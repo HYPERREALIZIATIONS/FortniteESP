@@ -14,6 +14,7 @@ public:
 
 private:
     uint32_t TeamColor(const Entity& e) const;
+    float DistanceScale(float distance) const;
 };
 
 } // namespace esp
